@@ -1,0 +1,119 @@
+name: Build onionGram Native APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build arm64-v8a Standalone APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /usr/local/share/boost
+          sudo rm -rf /usr/local/lib/android/sdk/ndk/*
+          df -h
+
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK 36, NDK 27.2.12479018 & CMake 3.22.1
+        run: |
+          yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "ndk;27.2.12479018" \
+            "cmake;3.22.1"
+          echo "sdk.dir=${ANDROID_SDK_ROOT}" > local.properties
+          echo "ANDROID_NDK_HOME=${ANDROID_SDK_ROOT}/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > oniongram_release.keystore
+            echo "Decoded oniongram_release.keystore from secret"
+          else
+            keytool -genkeypair -v \
+              -keystore oniongram_release.keystore \
+              -storepass oniongram123 \
+              -keypass oniongram123 \
+              -alias oniongram \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=onionGram, OU=onionGram, O=onionGram, L=Internet, ST=Internet, C=US"
+            echo "Generated fallback keystore"
+          fi
+
+      - name: Cache Gradle & C++ build outputs
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            TMessagesProj/.cxx
+          key: gradle-ndk27-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
+          restore-keys: |
+            gradle-ndk27-
+
+      - name: Build onionGram 4.0.0 Native APK
+        env:
+          KS_ALIAS: oniongram
+          KS_PASS: oniongram123
+          KS_KEY_PASS: oniongram123
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_AppStandalone:assembleAfatStandalone --stacktrace --no-daemon
+
+      - name: Prepare APK artifact
+        run: |
+          find TMessagesProj_AppStandalone/build/outputs/apk -name "*.apk" -ls
+          APK=$(find TMessagesProj_AppStandalone/build/outputs/apk -name "*arm64-v8a*.apk" | head -n 1)
+          if [ -z "$APK" ]; then
+            APK=$(find TMessagesProj_AppStandalone/build/outputs/apk -name "*.apk" | head -n 1)
+          fi
+          echo "Selected APK: $APK"
+          cp "$APK" onionGram-4.0.0-native-arm64.apk
+          ls -lh onionGram-4.0.0-native-arm64.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: onionGram-4.0.0-native-arm64
+          path: onionGram-4.0.0-native-arm64.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release v4.0.0-native
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v4.0.0-native
+          name: onionGram 4.0.0 (Native Cherrygram 13.4.6 Build)
+          body: |
+            Нативная сборка **onionGram 4.0.0** из полных исходников **Telegram 13.4.6 + Cherrygram Liquid Glass** (`com.oniongram.app`).
+            - Нативный `SimpleActionBar`, `LiquidGlassEffect`, `blur3`, `GlassTabView`
+            - Встроенные `onionRouter`, `onionHost`, `Анализ Funstat`
+            - Без `Cherrygram` и лишних упоминаний `Telegram`
+          files: onionGram-4.0.0-native-arm64.apk
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
