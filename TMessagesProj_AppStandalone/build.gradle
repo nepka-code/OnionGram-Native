@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter
 apply plugin: 'com.android.application'
 apply plugin: 'org.telegram.build-app-plugin'
 
-// Crashlytics disabled for onionGram fork
+apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'io.github.valacuz.proguard-dictionary-generator'
 
 /*repositories {
@@ -115,6 +115,9 @@ android {
             multiDexEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
             ndk.debugSymbolLevel = 'FULL'
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
         }
         standalone {
             matchingFallbacks = ['release']
@@ -127,6 +130,9 @@ android {
             multiDexEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
             ndk.debugSymbolLevel = 'NONE'
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
         }
     }
 
