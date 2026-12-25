@@ -44,17 +44,14 @@ public class OnionFunstatPreferencesEntry extends BaseCGPreferencesEntry {
         String tokState = (tok == null || tok.isEmpty()) ? "Не задан" : "Задан";
 
         items.add(UItem.asHeader("Funstat / Telelog OSINT"));
-        items.add(UItem.asCheck(ID_ENABLED, "Включить анализ Funstat",
-                "Досье пользователей по ID или @username", false).setChecked(cfg.isFunstatEnabled()));
+        items.add(UItem.asCheck(ID_ENABLED, "Включить анализ Funstat").setChecked(cfg.isFunstatEnabled()));
         items.add(UItem.asButton(ID_TOKEN, "API-токен Funstat", tokState));
         items.add(UItem.asButton(ID_LOOKUP, "Открыть досье пользователя"));
         items.add(UItem.asShadow("Введите собственный API-токен Funstat для работы запросов."));
 
         items.add(UItem.asHeader("Параметры отчёта"));
-        items.add(UItem.asCheck(ID_NAME_HISTORY, "История имён и username",
-                "Запрашивать смену никнеймов", false).setChecked(cfg.isFunstatNameHistory()));
-        items.add(UItem.asCheck(ID_COMMON_GROUPS, "Общие группы и чаты",
-                "Показывать список найденных чатов", false).setChecked(cfg.isFunstatCommonGroups()));
+        items.add(UItem.asCheck(ID_NAME_HISTORY, "История имён и username").setChecked(cfg.isFunstatNameHistory()));
+        items.add(UItem.asCheck(ID_COMMON_GROUPS, "Общие группы и чаты").setChecked(cfg.isFunstatCommonGroups()));
         items.add(UItem.asShadow(null));
     }
 

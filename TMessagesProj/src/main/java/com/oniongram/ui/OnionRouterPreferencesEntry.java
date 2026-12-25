@@ -66,12 +66,9 @@ public class OnionRouterPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("Обход блокировок"));
-        items.add(UItem.asCheck(ID_DPI_BYPASS, "Обход DPI-фильтрации",
-                "Фрагментация TLS-пакетов", false).setChecked(cfg.isDpiBypassEnabled()));
-        items.add(UItem.asCheck(ID_AUTO_NET, "Автопереключение Wi-Fi ↔ 4G",
-                "Автоматический перезапуск при смене сети", false).setChecked(cfg.isRouterNetAutoSwitch()));
-        items.add(UItem.asCheck(ID_WHITELIST, "Режим белых списков",
-                "Использовать маскировку SNI для строгих сетей", false).setChecked(cfg.isRouterWhitelistMode()));
+        items.add(UItem.asCheck(ID_DPI_BYPASS, "Обход DPI-фильтрации").setChecked(cfg.isDpiBypassEnabled()));
+        items.add(UItem.asCheck(ID_AUTO_NET, "Автопереключение Wi-Fi ↔ 4G").setChecked(cfg.isRouterNetAutoSwitch()));
+        items.add(UItem.asCheck(ID_WHITELIST, "Режим белых списков").setChecked(cfg.isRouterWhitelistMode()));
         items.add(UItem.asShadow(null));
     }
 
