@@ -141,10 +141,6 @@ android {
 
     productFlavors {
         afat {
-            ndk {
-                //noinspection ChromeOsAbiSupport
-                abiFilters "arm64-v8a"
-            }
             sourceSets.standalone {
                 manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
             }
