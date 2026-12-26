@@ -36,7 +36,7 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected CharSequence getTitle() {
-        return "Основные и Внешний вид";
+        return "Внешний вид";
     }
 
     @Override
@@ -59,12 +59,8 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asCheck(ID_SHOW_ID_DC, "Показывать ID и DC в профилях").setChecked(appCfg.getShowIDDC()));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader("Тонкая настройка (exteraGram + Cherrygram)"));
-        items.add(UItem.asButton(ID_GENERAL, "Общие параметры клиента"));
+        items.add(UItem.asHeader("Дополнительно"));
         items.add(UItem.asButton(ID_FULL_APPEARANCE, "Вкладки, шрифты, анимации и иконки"));
-        items.add(UItem.asButton(ID_CHATS, "Чаты и сообщения"));
-        items.add(UItem.asButton(ID_CAMERA, "Камера и кружочки"));
-        items.add(UItem.asButton(ID_EXPERIMENTAL, "Экспериментальные функции"));
         items.add(UItem.asShadow(null));
     }
 

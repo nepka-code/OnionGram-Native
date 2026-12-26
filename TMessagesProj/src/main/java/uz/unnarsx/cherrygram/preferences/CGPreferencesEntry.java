@@ -223,18 +223,18 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asHeader("Категории"));
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
-                        onionThemesRow,
+                        generalRow,
                         IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom,
-                        R.drawable.settings_palette_filled_solar,
-                        "Основные и Внешний вид"
+                        R.drawable.settings_filled_solar,
+                        "Основные"
                 )
         );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
-                        onionPrivacyRow,
-                        IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom,
-                        R.drawable.settings_privacy_solar_filled,
-                        "Приватность и Призрак"
+                        onionThemesRow,
+                        IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom,
+                        R.drawable.settings_palette_filled_solar,
+                        "Внешний вид"
                 )
         );
         items.add(
@@ -250,15 +250,15 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         onionFunstatRow,
                         IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
                         R.drawable.msg_stats,
-                        "Анализ аккаунта"
+                        "Анализ funstat"
                 )
         );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
-                        onionHostRow,
-                        IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom,
-                        R.drawable.msg_bots,
-                        "onionHost"
+                        onionPrivacyRow,
+                        IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom,
+                        R.drawable.settings_privacy_solar_filled,
+                        "Приватность"
                 )
         );
         items.add(
@@ -266,11 +266,11 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         aboutRow,
                         0xFF3A82F6, 0xFF1D4ED8,
                         R.drawable.settings_info_filled_solar,
-                        getString(R.string.CGP_Header_About)
+                        "О приложении"
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_About)
         );
-        items.add(UItem.asShadow("Единые настройки onionGram 4.0.0 — интерфейс, приватность, AyuGram, exteraGram и сеть в одном центре."));
+        items.add(UItem.asShadow(null));
     }
 
     @Override
@@ -300,7 +300,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                 getParentActivity().startActivity(new android.content.Intent(getParentActivity(), com.oniongram.ui.OnionHostActivity.class));
             }
         } else if (item.id == generalRow) {
-            CherrygramPreferencesNavigator.INSTANCE.createGeneral(this);
+            presentFragment(new com.oniongram.ui.OnionGeneralPreferencesEntry());
         } else if (item.id == appearanceRow) {
             CherrygramPreferencesNavigator.INSTANCE.createAppearance(this);
         } else if (item.id == chatsRow) {
