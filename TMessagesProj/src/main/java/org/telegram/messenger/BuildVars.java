@@ -28,18 +28,18 @@ public class BuildVars {
     public static boolean LOGS_ENABLED = BuildConfig.DEBUG_VERSION;
     public static boolean DEBUG_PRIVATE_VERSION = BuildConfig.DEBUG_PRIVATE_VERSION;
     public static boolean USE_CLOUD_STRINGS = true;
-    public static boolean CHECK_UPDATES = true;
+    public static boolean CHECK_UPDATES = false;
     public static boolean NO_SCOPED_STORAGE = Build.VERSION.SDK_INT <= 29;
     public static String BUILD_VERSION_STRING = BuildConfig.BUILD_VERSION_STRING;
 
-    public static int APP_ID = 4;
-    public static String APP_HASH = "014b35b6184100b085b0d0572f9b5103";
+    public static int APP_ID = 39730387;
+    public static String APP_HASH = "a090390a06b85e20b1fe58e154dad80a";
 
     // SafetyNet key for Google Identity SDK, set it to empty to disable
     public static String SAFETYNET_KEY = "";
     public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
     public static String HUAWEI_STORE_URL = "https://appgallery.huawei.com/app/C101184875";
-    public static String GOOGLE_AUTH_CLIENT_ID = "119732785963-ooptebss6v859a1ojsqn05j6oejon5ug.apps.googleusercontent.com";
+    public static String GOOGLE_AUTH_CLIENT_ID = "";
 
     public static String HUAWEI_APP_ID = "106911607";
 
@@ -47,8 +47,8 @@ public class BuildVars {
     public static boolean IS_BILLING_UNAVAILABLE = /*CherrygramCoreConfig.isPlayStoreBuild()*/ false;
 
     // works only on official app ids, disable on your forks
-    public static boolean SUPPORTS_PASSKEYS = Build.VERSION.SDK_INT >= 34;
-    public static boolean SUPPORTS_FPNV = true;
+    public static boolean SUPPORTS_PASSKEYS = false;
+    public static boolean SUPPORTS_FPNV = false;
 
     static {
         APP_ID = Extra.INSTANCE.getAppID();

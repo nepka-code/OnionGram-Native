@@ -42,30 +42,30 @@ object CherrygramFirebaseConfig: CoroutineScope by CoroutineScope(
     private val sharedPreferences: SharedPreferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE)
 
     /** SafeStars start */
-    var allowSafeStars by sharedPreferences.boolean("CG_AllowSafeStarsUI1", true)
-    var safe_stars_URL by sharedPreferences.string("CP_SafeStarsURL", "https://safe-stars.com/?partner=cherrygram")
-    var safe_stars_URL_RU by sharedPreferences.string("CP_SafeStarsURL_RU", "https://safe-stars.com/ru/?partner=cherrygram")
+    var allowSafeStars by sharedPreferences.boolean("CG_AllowSafeStarsUI1", false)
+    var safe_stars_URL by sharedPreferences.string("CP_SafeStarsURL", "")
+    var safe_stars_URL_RU by sharedPreferences.string("CP_SafeStarsURL_RU", "")
     /** SafeStars finish */
 
     /** SafeSurf start */
-    var allowSafeSurf by sharedPreferences.boolean("CG_AllowSafeSurfUI", true)
-    var safe_surf_URL by sharedPreferences.string("CP_SafeSurfURL", "https://t.me/safe_surfbot?start=cherrygram")
+    var allowSafeSurf by sharedPreferences.boolean("CG_AllowSafeSurfUI", false)
+    var safe_surf_URL by sharedPreferences.string("CP_SafeSurfURL", "")
     /** SafeSurf finish */
 
     /** SafePay start */
-    var allowSafePay by sharedPreferences.boolean("CG_AllowSafePayUI", true)
-    var safe_pay_URL by sharedPreferences.string("CP_SafePayURL", "https://t.me/safepaycard_bot?start=cherrygram")
+    var allowSafePay by sharedPreferences.boolean("CG_AllowSafePayUI", false)
+    var safe_pay_URL by sharedPreferences.string("CP_SafePayURL", "")
     /** SafePay finish */
 
     /** Edify start */
-    var allowEdify by sharedPreferences.boolean("CG_AllowEdify", true)
-    var edify_URL by sharedPreferences.string("CP_EdifyURL", "https://t.me/edify_reels_bot?start=cherrygram")
+    var allowEdify by sharedPreferences.boolean("CG_AllowEdify", false)
+    var edify_URL by sharedPreferences.string("CP_EdifyURL", "")
     /** Edify finish */
 
     /** AdsGram start */
     var showAdsRandomly by sharedPreferences.boolean("CG_ShowAdsRandomly", false)
-    var showAdsScreenInSettings by sharedPreferences.boolean("CG_ShowAdsScreenInSettings", true)
-    var showAdsInPlayStoreBuilds by sharedPreferences.boolean("CG_ShowAdsInPlayStoreBuilds", true)
+    var showAdsScreenInSettings by sharedPreferences.boolean("CG_ShowAdsScreenInSettings", false)
+    var showAdsInPlayStoreBuilds by sharedPreferences.boolean("CG_ShowAdsInPlayStoreBuilds", false)
     var alwaysShowAdsGramInChats by sharedPreferences.boolean("CG_AlwaysShowAdsGramInChats", false)
     /** AdsGram finish */
 
@@ -76,53 +76,18 @@ object CherrygramFirebaseConfig: CoroutineScope by CoroutineScope(
     var lastRemoteConfigCheckTime by sharedPreferences.long("CG_LastRemoteConfigCheckTime", 0)
 
     var showProxyInSettings by sharedPreferences.boolean("CG_ShowProxyInSettings", false)
-    var proxyURL by sharedPreferences.string("CP_ProxyURL", "https://t.me/proxy?server=78.17.39.137&port=443&secret=ee7ae12ad5e1268d51eccdc0d1acb595ea74656c6567612e6d65")
+    var proxyURL by sharedPreferences.string("CP_ProxyURL", "")
     /** Misc finish */
 
     /** Deleted Gifts start */
     var showDeletedGifts by sharedPreferences.boolean("CG_ShowDeletedGifts", false)
-    var deletedGiftsConfigURL by sharedPreferences.string("CG_DeletedGiftsConfigURL", "https://gitlab.com/arsLan4k1390/Cherrygram-IDS/-/raw/main/gift_list.json?inline=false")
-    var deletedGiftsStickerPackName by sharedPreferences.string("CG_DeletedGiftsStickerPackLink", "Cherrygram_HiddenGifts")
+    var deletedGiftsConfigURL by sharedPreferences.string("CG_DeletedGiftsConfigURL", "")
+    var deletedGiftsStickerPackName by sharedPreferences.string("CG_DeletedGiftsStickerPackLink", "")
     var deletedGiftsStickerPackOffset by sharedPreferences.int("CG_DeletedGiftsStickerpackOffset", 0)
     /** Deleted Gifts finish */
 
     fun init() {
-        launch {
-            FirebaseApp.initializeApp(ApplicationLoader.applicationContext)
-            FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
-            Firebase.analytics.setUserProperty("cherrygram_version", CGResourcesHelper.getCherryVersion())
-            Firebase.analytics.setUserProperty("code_version", CGResourcesHelper.getCodeVersion())
-            Firebase.analytics.setUserProperty("source_code_version", CGResourcesHelper.getSourceCodeVersion())
-            /*FirebaseRemoteConfigHelper_deprecated.init()
-            val success = FirebaseRemoteConfigHelper_deprecated.fetchAndActivate()
-            if (success) {
-                FirebaseRemoteConfigHelper_deprecated.applyConfig()
-            }*/
-
-            RemoteConfigHelper.fetchAndActivate()
-
-            if (allowSafeStars) {
-                val messagesController = MessagesController.getInstance(UserConfig.selectedAccount)
-
-                val exceptions = messagesController.getWebBrowserExceptionsList(false)
-
-                delay(10000)
-                val inAppBrowserEnabled = messagesController.isWebBrowserInAppEnabled
-
-                val hasSafeStarsPro = exceptions.any { it.domain.equals("safestars.pro", ignoreCase = true) }
-                if (!hasSafeStarsPro) {
-                    messagesController.addWebBrowserException("safestars.pro", inAppBrowserEnabled)
-                }
-
-                delay(15000)
-
-                val hasSafeStarsCom = exceptions.any { it.domain.equals("safe-stars.com", ignoreCase = true) }
-                if (!hasSafeStarsCom) {
-                    messagesController.addWebBrowserException("safe-stars.com", inAppBrowserEnabled)
-                }
-            }
-
-        }
+        // Disabled Cherrygram Firebase / Crashlytics / RemoteConfig / partner banners in onionGram
     }
 
 }

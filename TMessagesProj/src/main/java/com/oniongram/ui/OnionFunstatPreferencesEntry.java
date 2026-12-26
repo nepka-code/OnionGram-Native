@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import com.oniongram.OnionConfig;
 
@@ -77,7 +78,7 @@ public class OnionFunstatPreferencesEntry extends BaseCGPreferencesEntry {
                         .setView(et)
                         .setPositiveButton("Сохранить", (d, w) -> {
                             cfg.setFunstatToken(et.getText().toString().trim());
-                            BulletinFactory.of(this).createSimpleBulletin(0, "Токен сохранён").show();
+                            Toast.makeText(act, "Токен сохранён", Toast.LENGTH_SHORT).show();
                             updateRows(true);
                         })
                         .setNegativeButton("Отмена", null)
@@ -96,12 +97,12 @@ public class OnionFunstatPreferencesEntry extends BaseCGPreferencesEntry {
                             if (q.isEmpty()) return;
                             Intent i = new Intent(act, OnionDossierActivity.class);
                             if (q.startsWith("@")) {
-                                i.putExtra("username", q.substring(1));
+                                i.putExtra(OnionDossierActivity.EXTRA_USERNAME, q.substring(1));
                             } else {
                                 try {
-                                    i.putExtra("user_id", Long.parseLong(q));
+                                    i.putExtra(OnionDossierActivity.EXTRA_USER_ID, Long.parseLong(q));
                                 } catch (NumberFormatException ignored) {
-                                    i.putExtra("username", q);
+                                    i.putExtra(OnionDossierActivity.EXTRA_USERNAME, q);
                                 }
                             }
                             act.startActivity(i);

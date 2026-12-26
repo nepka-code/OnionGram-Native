@@ -33,45 +33,21 @@ object FirebaseAnalyticsHelper {
     private var firebaseAnalytics: FirebaseAnalytics? = null
 
     fun init(context: Context) {
-        firebaseAnalytics = FirebaseAnalytics.getInstance(context).apply {
-            val bundle = Bundle().apply {
-                putString("flavor", CGResourcesHelper.getBuildType())
-                putString("cg_version", CGResourcesHelper.getCherryVersion())
-                putString("camera", CameraPreferencesEntry.getCameraName())
-                putString("dualCamera", CherrygramCameraConfig.useDualCamera.toString())
-            }
-            setDefaultEventParameters(bundle)
-
-            setAnalyticsCollectionEnabled(/*CherrygramPrivacyConfig.googleAnalytics*/ true)
-        }
+        // Disabled Cherrygram Firebase Analytics in onionGram
     }
 
     fun onPrivacyConfigChanged(isEnabled: Boolean) {
-        firebaseAnalytics?.setAnalyticsCollectionEnabled(isEnabled)
-
-        CherrygramLogger.w {"Firebase Analytics collection: $isEnabled" }
+        try {
+            firebaseAnalytics?.setAnalyticsCollectionEnabled(false)
+        } catch (_: Throwable) {}
     }
 
     fun trackEventWithEmptyBundle(eventName: String) {
-        trackEvent(eventName, Bundle.EMPTY)
+        // No-op in onionGram
     }
 
     fun trackEvent(eventName: String, bundle: Bundle) {
-        if (!CherrygramPrivacyConfig.googleAnalytics) return
-
-        firebaseAnalytics?.let { analytics ->
-            analytics.logEvent(eventName, bundle)
-
-            if (CherrygramCoreConfig.isDevBuild()) {
-                CherrygramLogger.i { "отслежен ивент: $eventName $bundle" }
-
-                if (CherrygramDebugConfig.showRPCErrors) {
-                    AndroidUtilities.runOnUIThread({
-                        Toast.makeText(ApplicationLoader.applicationContext, eventName, Toast.LENGTH_SHORT).show()
-                    }, 3000)
-                }
-            }
-        }
+        // No-op in onionGram
     }
 
 }

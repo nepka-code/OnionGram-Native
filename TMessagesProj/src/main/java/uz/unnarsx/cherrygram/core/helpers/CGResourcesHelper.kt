@@ -36,16 +36,12 @@ object CGResourcesHelper {
     /** About app start */
     @JvmStatic
     fun getAppName(): String {
-        if (CherrygramCoreConfig.isStandaloneStableBuild() || CherrygramCoreConfig.isPlayStoreBuild()) {
-            return "Cherrygram"
-        } else if (CherrygramCoreConfig.isStandaloneBetaBuild()) {
-            return "Cherrygram Beta"
-        } else if (CherrygramCoreConfig.isStandalonePremiumBuild()) {
-            return "Cherrygram Premium"
+        if (CherrygramCoreConfig.isStandaloneBetaBuild()) {
+            return "onionGram Beta"
         } else if (CherrygramCoreConfig.isDevBuild()) {
-            return "Cherrygram Dev"
+            return "onionGram Dev"
         }
-        return getString(R.string.CG_AppName)
+        return "onionGram"
     }
 
     @JvmStatic

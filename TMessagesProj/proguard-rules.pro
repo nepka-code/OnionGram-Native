@@ -138,6 +138,9 @@
 -keep class uz.unnarsx.cherrygram.core.firebase.crashlytics.FirebaseCrashlyticsHelper$BlaBlaBlaDebug
 -keep class uz.unnarsx.cherrygram.core.firebase.crashlytics.FirebaseCrashlyticsHelper$PremiumShareDebug
 
+# Keep onionGram classes
+-keep class com.oniongram.** { *; }
+
 # Keep all class member names of CameraX
 -keep class androidx.camera.extensions.** { *; }
 -keep class androidx.camera.camera2.internal.** { *; }

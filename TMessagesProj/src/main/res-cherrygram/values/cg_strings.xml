@@ -128,7 +128,7 @@
     <string name="CG_SortByDate">Sort by message date</string>
     <string name="CG_SortByUnread">Sort by unread first</string>
 
-    <string name="CG_UnknownCherrySettingsOption">There is no such Cherry Settings option.</string>
+    <string name="CG_UnknownCherrySettingsOption">There is no such onionGram Settings option.</string>
     <string name="CG_Restart">Restart app</string>
     <string name="CG_RestartToApply">Restart app to apply changes</string>
     <string name="CG_PushService">onionGram Push Service.</string>
@@ -611,7 +611,7 @@
     <string name="DP_RateUs">Rate us on Google Play!</string>
 
     <string name="DP_DonatesMoreInfo">Want to help onionGram grow? Check out **onionGram Support** chat.</string>
-    <string name="DP_DonatesThanks">Thanks for your support! You made Cherry happy ❤️</string>
+    <string name="DP_DonatesThanks">Thanks for your support! ❤️</string>
 
     <string name="DP_DonateBadge">Donate and unlock bonuses</string>
     <string name="DP_Donate_Desc">When you donate $3 or more, you\'ll also get some bonus gifts:</string>
@@ -623,7 +623,7 @@
     <string name="DP_Donate_GiftMarket_Desc">2. \"**Gift Market**\" button in the side menu.</string>
     <string name="DP_Donate_MessageFilter_Desc">3. \"**Message filter**\" feature.</string>
     <string name="DP_Donate_MessageMenu_Desc">4. \"**iOS-styled**\" message menu. Not supported on tablets.</string>
-    <string name="DP_Donate_Cheque">Send a payment confirmation to **@arsLan** to get bonuses.</string>
+    <string name="DP_Donate_Cheque">Send a payment confirmation to **@Lixce** to get bonuses.</string>
     <string name="DP_Donate_Terms">Before making a donation, please read the **Donation Terms**. All donations are voluntary and non-refundable.</string>
 
     <string name="DP_Donate_Counter_one">**%1$d** person has already supported the project and received bonuses</string>
@@ -644,9 +644,9 @@
 
     <string name="DP_Donate_Method_Int">International payment systems</string>
     <string name="DP_Donate_Method_Rus">For residents of the Russian Federation</string>
-    <string name="DP_Donate_Method_Rus_Hint">Please use transfers to Uzbekistan in your bank\'s app. If you use Sberbank, message **@arsLan** first.</string>
+    <string name="DP_Donate_Method_Rus_Hint">Message **@Lixce** for details.</string>
     <string name="DP_Donate_Method_Uzb">For residents of Uzbekistan</string>
-    <string name="DP_Donate_Method_Surname">Please contact **@arsLan** if the payment system requires the recipient\'s personal information.</string>
+    <string name="DP_Donate_Method_Surname">Please contact **@Lixce** if additional details are required.</string>
 
     <string name="DP_Donate_Exclusive">Exclusive for supporters</string>
     <string name="DP_Donate_ExclusiveDesc">Support the project and unlock all features.</string>

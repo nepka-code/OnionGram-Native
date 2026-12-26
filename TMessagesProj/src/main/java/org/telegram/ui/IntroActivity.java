@@ -796,11 +796,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 int size = dp(ICON_HEIGHT_DP);
                 Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
                 Canvas c = new Canvas(bm);
-                Drawable logo = getParentActivity().getResources().getDrawable(R.drawable.cg_splash_static_foreground);
-                float scale = size / 159f;
-                int left = Math.round(size / 2f - 133.5f * scale);
-                int top = Math.round(size / 2f - 132.5f * scale);
-                logo.setBounds(left, top, left + Math.round(266 * scale), top + Math.round(266 * scale));
+                Drawable logo = getParentActivity().getResources().getDrawable(R.drawable.onion_launcher_fg);
+                logo.setBounds(0, 0, size, size);
                 logo.draw(c);
                 return bm;
             }, 22);

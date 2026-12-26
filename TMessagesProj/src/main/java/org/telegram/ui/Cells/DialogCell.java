@@ -2308,7 +2308,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 nameString = titleOverride;
             } else if (currentDialogFolderId != 0) {
                 if (CherrygramPrivacyConfig.INSTANCE.getHideArchiveFromChatsList()) {
-                    nameString = getString(R.string.CG_AppName) + " \uD83C\uDF52";
+                    nameString = getString(R.string.CG_AppName);
                 } else {
                     nameString = getString(R.string.ArchivedChats);
                 }
@@ -2890,7 +2890,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
             if ((useForceThreeLines || SharedConfig.useThreeLinesLayout) && !hasTags() && currentDialogFolderId != 0 && currentDialogFolderDialogsCount > 1) {
                 if (CherrygramPrivacyConfig.INSTANCE.getHideArchiveFromChatsList()) {
-                    messageStringFinal = getString(R.string.CG_AppName) + " \uD83C\uDF52";
+                    messageStringFinal = getString(R.string.CG_AppName);
                 } else {
                     messageStringFinal = messageNameString;
                 }

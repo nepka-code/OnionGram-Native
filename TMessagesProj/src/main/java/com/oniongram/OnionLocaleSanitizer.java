@@ -14,7 +14,8 @@ public final class OnionLocaleSanitizer {
     };
 
     private static final String[] BRAND_FORMS = {
-            "OnionGram", "exteraGram", "AyuGram", "Cherrygram", "CherryGram"
+            "OnionGram", "exteraGram", "AyuGram", "Cherrygram", "CherryGram", "cherrygram",
+            "Черриграм", "черриграм", "Чериграм", "чериграм"
     };
 
     private OnionLocaleSanitizer() {}
@@ -33,7 +34,12 @@ public final class OnionLocaleSanitizer {
                         || s.indexOf("exteraGram") >= 0
                         || s.indexOf("AyuGram") >= 0
                         || s.indexOf("Cherrygram") >= 0
-                        || s.indexOf("CherryGram") >= 0;
+                        || s.indexOf("CherryGram") >= 0
+                        || s.indexOf("cherrygram") >= 0
+                        || s.indexOf("Черриграм") >= 0
+                        || s.indexOf("черриграм") >= 0
+                        || s.indexOf("Чериграм") >= 0
+                        || s.indexOf("чериграм") >= 0;
         if (!hasHit) {
             return s;
         }

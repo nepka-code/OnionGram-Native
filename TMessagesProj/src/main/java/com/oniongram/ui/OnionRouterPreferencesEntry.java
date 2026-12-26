@@ -2,6 +2,7 @@ package com.oniongram.ui;
 
 import android.content.Context;
 import android.view.View;
+import android.widget.Toast;
 
 import com.oniongram.OnionConfig;
 import com.oniongram.OnionNativeBridge;
@@ -153,7 +154,11 @@ public class OnionRouterPreferencesEntry extends BaseCGPreferencesEntry {
     private void showToast(String msg) {
         if (msg == null || msg.isEmpty()) return;
         try {
-            BulletinFactory.of(this).createSimpleBulletin(0, msg).show();
+            Context ctx = getParentActivity();
+            if (ctx == null) ctx = getContext();
+            if (ctx != null) {
+                Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show();
+            }
         } catch (Throwable ignored) {}
     }
 }

@@ -223,7 +223,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         listView.addItemDecoration(headerView.new Background(), 0);
 
         ArrayList<AboutHeaderView.Link> tikTok = new ArrayList<>();
-        tikTok.add(new AboutHeaderView.Link(tikTokRow, R.drawable.tiktok_logo_outline, "TikTok", "@cherrygram_official"));
+        tikTok.add(new AboutHeaderView.Link(tikTokRow, R.drawable.tiktok_logo_outline, "Channel", "@onion_gramm"));
         tikTokGroup = headerView.createGroup(null, null, tikTok, 0);
 
         ArrayList<AboutHeaderView.Link> project = new ArrayList<>();

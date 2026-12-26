@@ -139,7 +139,7 @@ public class MediaDataController extends BaseController {
             SPOILER_PATTERN = Pattern.compile("\\|\\|(.+?)\\|\\|"),
             STRIKE_PATTERN = Pattern.compile("~~(.+?)~~");
 
-    public static String SHORTCUT_CATEGORY = "uz.unnarsx.cherrygram.SHORTCUT_SHARE";
+    public static String SHORTCUT_CATEGORY = "com.oniongram.app.SHORTCUT_SHARE";
 
     private static volatile MediaDataController[] Instance = new MediaDataController[UserConfig.MAX_ACCOUNT_COUNT];
     private static final Object[] lockObjects = new Object[UserConfig.MAX_ACCOUNT_COUNT];
@@ -5093,7 +5093,7 @@ public class MediaDataController extends BaseController {
 
                 if (SharedConfig.passcodeHash.length() > 0) {
                     Intent lockIntent = new Intent(ApplicationLoader.applicationContext, LockAppActivity.class);
-                    lockIntent.setAction("uz.unnarsx.cherrygram.action.LOCK_APP");
+                    lockIntent.setAction("com.oniongram.app.action.LOCK_APP");
                     lockIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
                     ShortcutInfoCompat lockShortcut = new ShortcutInfoCompat.Builder(ApplicationLoader.applicationContext, "lock_app")
