@@ -299,9 +299,10 @@ public class AboutHeaderView extends LinearLayout {
             icon = current;
             Drawable onionIcon = ContextCompat.getDrawable(getContext(), R.drawable.intro_ayugram_logo);
             if (onionIcon != null) {
-                onionIcon.setBounds(0, 0, dp(ICON), dp(ICON));
-                iconView.drawable = onionIcon;
+                iconView.customDrawable = onionIcon;
+                iconView.drawable = null;
             } else {
+                iconView.customDrawable = null;
                 iconView.drawable = new LauncherIconDrawable(getContext(), icon, dp(ICON));
             }
             tint = 0xFF3A82F6;
@@ -538,6 +539,7 @@ public class AboutHeaderView extends LinearLayout {
         private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         LauncherIconDrawable drawable;
+        Drawable customDrawable;
 
         IconView(Context context) {
             super(context);
@@ -548,12 +550,17 @@ public class AboutHeaderView extends LinearLayout {
 
         @Override
         protected void onDraw(@NonNull Canvas canvas) {
-            if (drawable == null) {
-                return;
-            }
             int size = dp(ICON);
             int left = (getWidth() - size) / 2;
             int top = (getHeight() - size) / 2;
+            if (customDrawable != null) {
+                customDrawable.setBounds(left, top, left + size, top + size);
+                customDrawable.draw(canvas);
+                return;
+            }
+            if (drawable == null) {
+                return;
+            }
             drawable.setBounds(left, top, left + size, top + size);
 
             shadowPaint.setColor(tint);
