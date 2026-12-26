@@ -138,10 +138,6 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         if (communityGroup != null) {
             items.add(asFullyCustom(communityGroupItem, communityGroup));
         }
-        UItem tikTokShadow = UItem.asShadow(null);
-        tikTokShadow.id = tikTokShadowItem;
-        items.add(tikTokShadow);
-        items.add(asFullyCustom(tikTokItem, tikTokGroup));
         if (projectGroup != null) {
             items.add(asFullyCustom(projectItem, projectGroup));
         }
@@ -222,10 +218,6 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
 
         listView.addItemDecoration(headerView.new Background(), 0);
 
-        ArrayList<AboutHeaderView.Link> tikTok = new ArrayList<>();
-        tikTok.add(new AboutHeaderView.Link(tikTokRow, R.drawable.tiktok_logo_outline, "Channel", "@onion_gramm"));
-        tikTokGroup = headerView.createGroup(null, null, tikTok, 0);
-
         ArrayList<AboutHeaderView.Link> project = new ArrayList<>();
         if (!CherrygramCoreConfig.isStandalonePremiumBuild()) {
             String source = "commit " + BuildConfig.GIT_COMMIT_HASH.substring(0, 8);
@@ -234,7 +226,6 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
             }
             project.add(new AboutHeaderView.Link(githubRow, R.drawable.github_cat, getString(R.string.CGP_Source), source));
         }
-        project.add(new AboutHeaderView.Link(crowdinRow, R.drawable.msg_translate_solar, getString(R.string.CGP_Crowdin), "Crowdin"));
         projectGroup = headerView.createGroup(getString(R.string.CGP_About_Project), null, project, 11);
 
         footerView = new AboutHeaderView.FullWidthLayout(context);
@@ -245,40 +236,10 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         creditsView.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
         creditsView.setGravity(Gravity.CENTER_HORIZONTAL);
         creditsView.setLineSpacing(dp(2), 1f);
-        creditsView.setText(getString(R.string.CGP_About_Credits));
+        creditsView.setText("onionGram 4.0.0 • Liquid Glass");
         footerView.addView(creditsView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 32, 14, 32, 0));
 
-        LinearLayout footerLinks = new LinearLayout(context);
-        footerLinks.setOrientation(LinearLayout.HORIZONTAL);
-        footerLinks.setGravity(Gravity.CENTER_HORIZONTAL);
-
-        websiteView = createFooterLink(context, R.drawable.msg_language, getString(R.string.CGP_About_Website),
-                () -> Browser.openInTelegramBrowser(getContext(), Constants.CG_WEB_SITE_URL, null), Constants.CG_WEB_SITE_URL);
-        footerLinks.addView(websiteView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 36));
-
-        policyView = createFooterLink(context, R.drawable.msg_policy_solar, getString(R.string.PrivacyPolicy),
-                () -> Browser.openInTelegramBrowser(getContext(), Constants.CG_PRIVACY_URL, null), Constants.CG_PRIVACY_URL);
-        footerLinks.addView(policyView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 36, 8, 0, 0, 0));
-
-        footerView.addView(footerLinks, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 16, 14, 16, 0));
-
-        donateView = createFooterLink(context, R.drawable.msg2_reactions2, getString(R.string.DP_Support),
-                () -> CherrygramPreferencesNavigator.INSTANCE.createDonate(this, true), null);
-        if (getConnectionsManager().isTestBackend()) {
-            donateView.setVisibility(View.GONE);
-        }
-        footerView.addView(donateView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 36, Gravity.CENTER_HORIZONTAL, 16, 8, 16, 0));
-
         updateCommunity(false);
-        getChatWithFallback(Constants.Cherrygram_Support, Constants.CG_CHAT_USERNAME,
-                cgCommunity -> {
-                    if (getParentActivity() == null || headerView == null) return;
-
-                    cherrygramSupportChatLoaded = true;
-                    cherrygramSupportChat = cgCommunity;
-                    updateCommunity(true);
-                }
-        );
 
         return view;
     }
@@ -327,9 +288,9 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         super.onResume();
         if (headerView != null) {
             headerView.update();
-            setFooterLinkColor(websiteView, headerView.getAccentTextColor());
-            setFooterLinkColor(policyView, headerView.getAccentTextColor());
-            setFooterLinkColor(donateView, headerView.getAccentTextColor());
+            if (websiteView != null) setFooterLinkColor(websiteView, headerView.getAccentTextColor());
+            if (policyView != null) setFooterLinkColor(policyView, headerView.getAccentTextColor());
+            if (donateView != null) setFooterLinkColor(donateView, headerView.getAccentTextColor());
         }
     }
 
@@ -349,9 +310,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
             communityGroupItem = communityItem;
         } else {
             chats.add(new AboutHeaderView.Link(channelRow, R.drawable.msg_channel_solar, getString(R.string.CGP_ToChannel), "@" + Constants.CG_CHANNEL_USERNAME));
-            chats.add(new AboutHeaderView.Link(betaChannelRow, R.drawable.msg_channel_solar, getString(R.string.CGP_ToBetaChannel), "@" + Constants.CG_BETA_APKS_CHANNEL_USERNAME));
             chats.add(new AboutHeaderView.Link(chatRow, R.drawable.msg_discuss_solar, getString(R.string.CGP_ToChat), "@" + Constants.CG_CHAT_USERNAME));
-            chats.add(new AboutHeaderView.Link(offtopicChatRow, R.drawable.msg_discuss_solar, getString(R.string.CGP_ToOfftopicChat), "@" + Constants.CG_OFFTOPIC_CHAT_USERNAME));
             communityGroupItem = chatsItem;
         }
         communityGroup = headerView.createGroup(getString(R.string.Community), communityLinkView, chats, 4);

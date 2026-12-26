@@ -11101,26 +11101,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         return BuildVars.SUPPORTS_PASSKEYS;
     }
 
-    private boolean privacyAccepted = false;
+    private boolean privacyAccepted = true;
     private CheckBoxCell privacyBox;
 
     private void addPrivacyBox(ViewGroup parent, Context context) {
-        CharSequence privacyText = AndroidUtilities.replaceSingleTag(
-                getString(R.string.CG_PrivacyAccept),
-                Theme.key_windowBackgroundWhiteLinkText,
-                AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                () -> Browser.openUrl(getContext(), Constants.CG_PRIVACY_URL)
-        );
-        privacyBox = new CheckBoxCell(context, 2);
-        privacyBox.setText(privacyText, "", privacyAccepted, false);
-        privacyBox.setOnClickListener(v -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            privacyAccepted = !privacyAccepted;
-            privacyBox.setChecked(privacyAccepted, true);
-        });
-        parent.addView(privacyBox, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT | Gravity.TOP, 16, 0, 16 + (LocaleController.isRTL && AndroidUtilities.isSmallScreen() ? 56 : 0), 0));
+        // Removed Cherrygram Privacy Policy checkbox in onionGram
+        privacyAccepted = true;
     }
 
     private void updatePrivacyBoxState() {

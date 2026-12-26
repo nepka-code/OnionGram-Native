@@ -603,6 +603,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private final static int add_contact = 1;
     private final static int block_contact = 2;
+    private final static int onion_funstat_analysis = 2999;
     private final static int share_contact = 3;
     private final static int edit_contact = 4;
     private final static int delete_contact = 5;
@@ -3041,6 +3042,20 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         return;
                     }
                     finishFragment();
+                } else if (id == onion_funstat_analysis) {
+                    if (getParentActivity() != null && userId != 0) {
+                        TLRPC.User u = getMessagesController().getUser(userId);
+                        android.content.Intent intent = new android.content.Intent(getParentActivity(), com.oniongram.ui.OnionDossierActivity.class);
+                        intent.putExtra(com.oniongram.ui.OnionDossierActivity.EXTRA_USER_ID, userId);
+                        if (u != null) {
+                            String uname = UserObject.getPublicUsername(u);
+                            if (uname != null && !uname.isEmpty()) {
+                                intent.putExtra(com.oniongram.ui.OnionDossierActivity.EXTRA_USERNAME, uname);
+                            }
+                            intent.putExtra(com.oniongram.ui.OnionDossierActivity.EXTRA_DISPLAY_NAME, UserObject.getUserName(u));
+                        }
+                        getParentActivity().startActivity(intent);
+                    }
                 } else if (id == block_contact) {
                     onBlockContactClicked(false);
                 } else if (id == add_contact) {
@@ -13435,6 +13450,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     otherItem.addSubItem(block_contact, !userBlocked ? R.drawable.msg_block : R.drawable.msg_block, !userBlocked ? LocaleController.getString(R.string.BlockContact) : LocaleController.getString(R.string.Unblock));
                     otherItem.addSubItem(edit_contact, R.drawable.msg_edit, LocaleController.getString(R.string.EditContact));
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
+                }
+                if (user != null && userId != 0 && !user.self) {
+                    otherItem.addSubItem(onion_funstat_analysis, R.drawable.msg_stats, "Анализ аккаунта (Funstat)");
                 }
                 if (!UserObject.isDeleted(user) && !isBot && currentEncryptedChat == null && !userBlocked && userId != 333000 && userId != 777000 && userId != 42777) {
                     if (!BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {

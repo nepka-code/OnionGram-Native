@@ -29,7 +29,7 @@ object CherrygramPrivacyConfig: CoroutineScope by CoroutineScope(
 
     /** Privacy start */
     var hideProxySponsor by sharedPreferences.boolean("SP_NoProxySponsor", true)
-    var googleAnalytics by sharedPreferences.boolean("SP_GoogleAnalytics1", true)
+    var googleAnalytics by sharedPreferences.boolean("SP_GoogleAnalytics1", false)
     /** Privacy finish */
 
     /** Passcode lock start */

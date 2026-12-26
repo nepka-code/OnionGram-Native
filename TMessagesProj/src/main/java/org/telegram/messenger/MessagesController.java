@@ -9597,6 +9597,12 @@ public class MessagesController extends BaseController implements NotificationCe
         if (threads.get(threadMsgId) != null) {
             return false;
         }
+        if (ApplicationLoader.applicationContext != null) {
+            com.oniongram.OnionConfig onionCfg = com.oniongram.OnionConfig.getInstance(ApplicationLoader.applicationContext);
+            if (onionCfg.isGhostModeEnabled() || onionCfg.isHideTypingEnabled()) {
+                return false;
+            }
+        }
         if (!DialogObject.isEncryptedDialog(dialogId)) {
             TLRPC.TL_messages_setTyping req = new TLRPC.TL_messages_setTyping();
             if (threadMsgId != 0) {
@@ -12776,6 +12782,10 @@ public class MessagesController extends BaseController implements NotificationCe
 
             });
         } else if (!DialogObject.isEncryptedDialog(task.dialogId)) {
+            if (ApplicationLoader.applicationContext != null
+                    && com.oniongram.OnionConfig.getInstance(ApplicationLoader.applicationContext).isGhostModeEnabled()) {
+                return;
+            }
             TLRPC.InputPeer inputPeer = getInputPeer(task.dialogId);
             TLObject req;
 
@@ -17097,16 +17107,21 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
-                TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
-                if (deletedMessages == null) {
-                    deletedMessages = new LongSparseArray<>();
+                if (ApplicationLoader.applicationContext != null
+                        && com.oniongram.OnionConfig.getInstance(ApplicationLoader.applicationContext).isAntiDeleteEnabled()) {
+                    // onionGram Anti-Delete: keep deleted messages locally
+                } else {
+                    TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
+                    if (deletedMessages == null) {
+                        deletedMessages = new LongSparseArray<>();
+                    }
+                    ArrayList<Integer> arrayList = deletedMessages.get(0);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList<>();
+                        deletedMessages.put(0, arrayList);
+                    }
+                    arrayList.addAll(update.messages);
                 }
-                ArrayList<Integer> arrayList = deletedMessages.get(0);
-                if (arrayList == null) {
-                    arrayList = new ArrayList<>();
-                    deletedMessages.put(0, arrayList);
-                }
-                arrayList.addAll(update.messages);
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteQuickReplyMessages) {
                 TL_update.TL_updateDeleteQuickReplyMessages update = (TL_update.TL_updateDeleteQuickReplyMessages) baseUpdate;
                 if (deletedQuickReplyMessages == null) {
@@ -17624,20 +17639,25 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteChannelMessages) {
-                TL_update.TL_updateDeleteChannelMessages update = (TL_update.TL_updateDeleteChannelMessages) baseUpdate;
-                if (BuildVars.LOGS_ENABLED) {
-                    FileLog.d(baseUpdate + " channelId = " + update.channel_id);
+                if (ApplicationLoader.applicationContext != null
+                        && com.oniongram.OnionConfig.getInstance(ApplicationLoader.applicationContext).isAntiDeleteEnabled()) {
+                    // onionGram Anti-Delete: keep deleted channel/group messages locally
+                } else {
+                    TL_update.TL_updateDeleteChannelMessages update = (TL_update.TL_updateDeleteChannelMessages) baseUpdate;
+                    if (BuildVars.LOGS_ENABLED) {
+                        FileLog.d(baseUpdate + " channelId = " + update.channel_id);
+                    }
+                    if (deletedMessages == null) {
+                        deletedMessages = new LongSparseArray<>();
+                    }
+                    long dialogId = -update.channel_id;
+                    ArrayList<Integer> arrayList = deletedMessages.get(dialogId);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList<>();
+                        deletedMessages.put(dialogId, arrayList);
+                    }
+                    arrayList.addAll(update.messages);
                 }
-                if (deletedMessages == null) {
-                    deletedMessages = new LongSparseArray<>();
-                }
-                long dialogId = -update.channel_id;
-                ArrayList<Integer> arrayList = deletedMessages.get(dialogId);
-                if (arrayList == null) {
-                    arrayList = new ArrayList<>();
-                    deletedMessages.put(dialogId, arrayList);
-                }
-                arrayList.addAll(update.messages);
             } else if (baseUpdate instanceof TL_update.TL_updateChannel) {
                 if (BuildVars.LOGS_ENABLED) {
                     TL_update.TL_updateChannel update = (TL_update.TL_updateChannel) baseUpdate;

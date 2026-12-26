@@ -57,7 +57,7 @@ object CherrygramAppearanceConfig {
     const val GLARE_EFFECTS_DISABLE = 0
     const val GLARE_EFFECTS_DEFAULT = 1
     const val GLARE_EFFECTS_STROKE = 2
-    var glareEffectsType by sharedPreferences.int("AP_GlareEffect", GLARE_EFFECTS_DEFAULT)
+    var glareEffectsType by sharedPreferences.int("AP_GlareEffect", GLARE_EFFECTS_STROKE)
     /** Appearance finish */
 
     /** Folders start */
@@ -99,7 +99,7 @@ object CherrygramAppearanceConfig {
     const val ID_DC_NONE = 0
     const val ID_DC = 1
     var showIDDC_old by sharedPreferences.int("AP_ShowID_DC", ID_DC_NONE) // Not used anymore, use only for migration
-    var showIDDC by sharedPreferences.boolean("AP_ShowID_DC_new", false)
+    var showIDDC by sharedPreferences.boolean("AP_ShowID_DC_new", true)
 
     var profileBirthDatePreview by sharedPreferences.boolean("CP_ProfileBirthDatePreview", true)
     var profileBusinessPreview by sharedPreferences.boolean("CP_ProfileBusinessPreview", true)

@@ -297,8 +297,14 @@ public class AboutHeaderView extends LinearLayout {
         LauncherIcon current = LauncherIconController.getCurrentIcon();
         if (current != icon) {
             icon = current;
-            iconView.drawable = new LauncherIconDrawable(getContext(), icon, dp(ICON));
-            tint = LauncherIconTint.getColor(icon);
+            Drawable onionIcon = ContextCompat.getDrawable(getContext(), R.drawable.intro_ayugram_logo);
+            if (onionIcon != null) {
+                onionIcon.setBounds(0, 0, dp(ICON), dp(ICON));
+                iconView.drawable = onionIcon;
+            } else {
+                iconView.drawable = new LauncherIconDrawable(getContext(), icon, dp(ICON));
+            }
+            tint = 0xFF3A82F6;
         }
         updateColors();
     }

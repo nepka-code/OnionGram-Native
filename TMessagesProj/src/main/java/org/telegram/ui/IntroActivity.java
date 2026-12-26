@@ -796,7 +796,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 int size = dp(ICON_HEIGHT_DP);
                 Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
                 Canvas c = new Canvas(bm);
-                Drawable logo = getParentActivity().getResources().getDrawable(R.drawable.onion_launcher_fg);
+                Drawable logo = getParentActivity().getResources().getDrawable(R.drawable.intro_ayugram_logo);
                 logo.setBounds(0, 0, size, size);
                 logo.draw(c);
                 return bm;
@@ -962,7 +962,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     }
 
     private void updateColors(boolean fromTheme) {
-        startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_cgGradient2), getThemedColor(Theme.key_cgGradient1)});
+        startMessagingButtonBackground.setColors(new int[]{0xFF2563EB, 0xFF3B82F6});
         if (logoDrawable != null) {
             logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
         }

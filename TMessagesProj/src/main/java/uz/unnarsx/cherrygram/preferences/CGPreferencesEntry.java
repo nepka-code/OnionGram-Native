@@ -71,6 +71,11 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int onionRouterRow = 11;
     private final int onionFunstatRow = 12;
     private final int onionHostRow = 13;
+    private final int onionThemesRow = 14;
+    private final int onionPrivacyRow = 15;
+    private final int onionHeroRow = 16;
+
+    private android.widget.LinearLayout onionHeroView;
 
     private static final int MENU_EXPORT = 1;
     private static final int MENU_IMPORT = 2;
@@ -163,7 +168,43 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         otherItem.addColoredGap();
         otherItem.addSubItem(MENU_RESTART, R.drawable.msg_retry_solar, getString(R.string.CG_Restart));
 
+        onionHeroView = buildOnionHeroHeader(context);
         return super.createView(context);
+    }
+
+    private android.widget.LinearLayout buildOnionHeroHeader(Context context) {
+        android.widget.LinearLayout root = new android.widget.LinearLayout(context);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);
+        root.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        root.setPadding(0, AndroidUtilities.dp(8), 0, AndroidUtilities.dp(12));
+
+        android.widget.FrameLayout animHolder = new android.widget.FrameLayout(context);
+        com.oniongram.ui.OnionIntroView.attach(animHolder);
+        root.addView(animHolder, org.telegram.ui.Components.LayoutHelper.createLinear(240, 175, android.view.Gravity.CENTER_HORIZONTAL));
+
+        android.widget.TextView title = new android.widget.TextView(context);
+        title.setText("onionGram");
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 24);
+        title.setTypeface(AndroidUtilities.bold());
+        title.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
+        root.addView(title, org.telegram.ui.Components.LayoutHelper.createLinear(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.CENTER_HORIZONTAL, 0, 2, 0, 4));
+
+        android.widget.TextView badge = new android.widget.TextView(context);
+        badge.setText("4.0.0 • Liquid Glass");
+        badge.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 12.5f);
+        badge.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
+        badge.setPadding(AndroidUtilities.dp(12), AndroidUtilities.dp(4), AndroidUtilities.dp(12), AndroidUtilities.dp(4));
+        badge.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(12),
+                androidx.core.graphics.ColorUtils.setAlphaComponent(getThemedColor(Theme.key_windowBackgroundWhiteBlackText), 0x16)));
+        root.addView(badge, org.telegram.ui.Components.LayoutHelper.createLinear(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.CENTER_HORIZONTAL, 0, 2, 0, 4));
+
+        return root;
     }
 
     @Override
@@ -173,7 +214,29 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
             return;
         }
 
-        items.add(UItem.asHeader("onionGram"));
+        if (onionHeroView != null) {
+            UItem hero = UItem.asFullyCustom(onionHeroView);
+            hero.id = onionHeroRow;
+            items.add(hero);
+        }
+
+        items.add(UItem.asHeader("onionGram • Все модули"));
+        items.add(
+                SettingsActivity.SettingCell.Factory.of(
+                        onionThemesRow,
+                        IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom,
+                        R.drawable.settings_palette_filled_solar,
+                        "Темы и Liquid Glass"
+                )
+        );
+        items.add(
+                SettingsActivity.SettingCell.Factory.of(
+                        onionPrivacyRow,
+                        IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom,
+                        R.drawable.settings_privacy_solar_filled,
+                        "Приватность и Призрак"
+                )
+        );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
                         onionRouterRow,
@@ -187,7 +250,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         onionFunstatRow,
                         IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
                         R.drawable.msg_stats,
-                        "Анализ Funstat"
+                        "Анализ аккаунта (Funstat)"
                 )
         );
         items.add(
@@ -200,15 +263,13 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         );
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader(getString(R.string.Settings)));
+        items.add(UItem.asHeader("Настройки клиента"));
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
                         generalRow,
                         IconBackgroundColors.ORANGE_DEEP.bottom, IconBackgroundColors.RED.bottom,
                         R.drawable.settings_filled_solar,
-                        getString(R.string.AP_Header_General),
-                        getString(R.string.CGP_General_Desc),
-                        true
+                        getString(R.string.AP_Header_General)
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_General)
         );
@@ -219,9 +280,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         Theme.isCurrentThemeDay() ? colors.getSecond() : colors.getFirst(),
                         Theme.isCurrentThemeDay() ? colors.getFirst() : colors.getSecond(),
                         R.drawable.settings_palette_filled_solar,
-                        getString(R.string.AP_Header_Appearance),
-                        getString(R.string.CGP_Appearance_Desc),
-                        true
+                        getString(R.string.AP_Header_Appearance)
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_Appearance)
         );
@@ -229,9 +288,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                 SettingsActivity.SettingCell.Factory.of(
                         chatsRow, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom,
                         R.drawable.settings_chats_filled_solar,
-                        getString(R.string.FilterChats),
-                        getString(R.string.CGP_Chats_Desc),
-                        true
+                        getString(R.string.FilterChats)
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_Chats)
         );
@@ -240,9 +297,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         cameraRow,
                         0xFFE54C7F, 0xFFA33156,
                         R.drawable.settings_camera_filled_solar,
-                        getString(R.string.CP_Category_Camera),
-                        getString(R.string.CGP_Camera_Desc),
-                        true
+                        getString(R.string.CP_Category_Camera)
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_Camera)
         );
@@ -251,31 +306,16 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         experimentalRow,
                         IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
                         R.drawable.settings_tube_filled_solar,
-                        getString(R.string.EP_Category_Experimental) + " // W.I.P",
-                        getString(R.string.CGP_Experimental_Desc),
-                        true
+                        getString(R.string.EP_Category_Experimental)
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_Experimental)
         );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
-                        privacyRow,
-                        IconBackgroundColors.CYAN.top, IconBackgroundColors.CYAN.bottom,
-                        R.drawable.settings_privacy_solar_filled,
-                        getString(R.string.SettingsPrivacySecurity),
-                        getString(R.string.CGP_Privacy_Desc),
-                        true
-                )
-                .slug(DeeplinkHelper.DeepLinksRepo.CG_Privacy)
-        );
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
                         aboutRow,
-                        0xFFE54C7F, 0xFFA33156,
+                        0xFF3A82F6, 0xFF1D4ED8,
                         R.drawable.settings_info_filled_solar,
-                        getString(R.string.CGP_Header_About),
-                        getString(R.string.CGP_Header_About_Desc),
-                        true
+                        getString(R.string.CGP_Header_About)
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_About)
         );
@@ -296,7 +336,11 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
             return;
         }
 
-        if (item.id == onionRouterRow) {
+        if (item.id == onionThemesRow) {
+            presentFragment(new com.oniongram.ui.OnionThemesPreferencesEntry());
+        } else if (item.id == onionPrivacyRow) {
+            presentFragment(new com.oniongram.ui.OnionPrivacyPreferencesEntry());
+        } else if (item.id == onionRouterRow) {
             presentFragment(new com.oniongram.ui.OnionRouterPreferencesEntry());
         } else if (item.id == onionFunstatRow) {
             presentFragment(new com.oniongram.ui.OnionFunstatPreferencesEntry());

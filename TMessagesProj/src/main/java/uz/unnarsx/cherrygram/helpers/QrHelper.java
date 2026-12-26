@@ -40,7 +40,7 @@ public class QrHelper {
             hints.put(EncodeHintType.MARGIN, 0);
             hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
             TelegramQRCodeWriter writer = new TelegramQRCodeWriter();
-            Drawable logo = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.cg_logo_notch);
+            Drawable logo = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.onion_launcher_fg);
             if (logo != null) {
                 writer.setCenterDrawable(logo.mutate());
             }
