@@ -32,7 +32,7 @@ public class OnionFunstatPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected CharSequence getTitle() {
-        return "Анализ Funstat";
+        return "Анализ аккаунта";
     }
 
     @Override

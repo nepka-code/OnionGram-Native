@@ -13451,9 +13451,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     otherItem.addSubItem(edit_contact, R.drawable.msg_edit, LocaleController.getString(R.string.EditContact));
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
                 }
-                if (user != null && userId != 0 && !user.self) {
-                    otherItem.addSubItem(onion_funstat_analysis, R.drawable.msg_stats, "Анализ аккаунта (Funstat)");
-                }
                 if (!UserObject.isDeleted(user) && !isBot && currentEncryptedChat == null && !userBlocked && userId != 333000 && userId != 777000 && userId != 42777) {
                     if (!BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
@@ -13625,6 +13622,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
 
         if (!selfUser && !myProfile) {
+            if (userId != 0) {
+                otherItem.addColoredGap();
+                otherItem.addSubItem(onion_funstat_analysis, R.drawable.msg_stats, "Анализ аккаунта");
+            }
             getProfileActivityHelper().injectCherryInfo(otherItem);
         }
 

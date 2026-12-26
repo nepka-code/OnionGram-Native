@@ -7,7 +7,6 @@ import android.widget.Toast;
 import com.oniongram.OnionConfig;
 
 import org.telegram.messenger.NotificationCenter;
-import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -19,7 +18,7 @@ import uz.unnarsx.cherrygram.preferences.BaseCGPreferencesEntry;
 import uz.unnarsx.cherrygram.preferences.CherrygramPreferencesNavigator;
 
 /**
- * Unified Spark / Winter Themes & Liquid Glass control center for onionGram 4.0.0.
+ * Unified General, Themes (Spark / Winter), Liquid Glass & Client Appearance hub for onionGram 4.0.0.
  */
 public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
 
@@ -29,11 +28,15 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
     private static final int ID_IOS_SECTIONS = 4;
     private static final int ID_SNOW_HEADER = 5;
     private static final int ID_SHOW_ID_DC = 6;
-    private static final int ID_FULL_APPEARANCE = 7;
+    private static final int ID_GENERAL = 7;
+    private static final int ID_FULL_APPEARANCE = 8;
+    private static final int ID_CHATS = 9;
+    private static final int ID_CAMERA = 10;
+    private static final int ID_EXPERIMENTAL = 11;
 
     @Override
     protected CharSequence getTitle() {
-        return "Темы и Liquid Glass";
+        return "Основные и Внешний вид";
     }
 
     @Override
@@ -47,14 +50,21 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asHeader("Фирменные темы onionGram"));
         items.add(UItem.asCheck(ID_THEME_SPARK, "Тема Spark (AMOLED + звёзды)").setChecked(cfg.isSparkTheme()));
         items.add(UItem.asCheck(ID_THEME_WINTER, "Тема Winter (AMOLED + снегопад)").setChecked(cfg.isWinterTheme()));
-        items.add(UItem.asShadow("Переключайте между тёмной космической темой Spark и зимней темой Winter с Liquid Glass."));
+        items.add(UItem.asShadow("Переключайте между тёмной темой Spark и зимней темой Winter с Liquid Glass."));
 
         items.add(UItem.asHeader("Liquid Glass и интерфейс"));
-        items.add(UItem.asCheck(ID_LIQUID_GLASS, "Liquid Glass (стекло, блики, размытие)").setChecked(cfg.isLiquidGlass()));
+        items.add(UItem.asCheck(ID_LIQUID_GLASS, "Liquid Glass (стекло, блики, прозрачные меню)").setChecked(cfg.isLiquidGlass()));
         items.add(UItem.asCheck(ID_IOS_SECTIONS, "Скруглённые карточки в стиле iOS").setChecked(appCfg.getIosSections()));
         items.add(UItem.asCheck(ID_SNOW_HEADER, "Снегопад в шапке приложения").setChecked(appCfg.getDrawSnowInActionBar()));
         items.add(UItem.asCheck(ID_SHOW_ID_DC, "Показывать ID и DC в профилях").setChecked(appCfg.getShowIDDC()));
-        items.add(UItem.asButton(ID_FULL_APPEARANCE, "Расширенный внешний вид (вкладки, шрифты, иконки)"));
+        items.add(UItem.asShadow(null));
+
+        items.add(UItem.asHeader("Тонкая настройка (exteraGram + Cherrygram)"));
+        items.add(UItem.asButton(ID_GENERAL, "Общие параметры клиента"));
+        items.add(UItem.asButton(ID_FULL_APPEARANCE, "Вкладки, шрифты, анимации и иконки"));
+        items.add(UItem.asButton(ID_CHATS, "Чаты и сообщения"));
+        items.add(UItem.asButton(ID_CAMERA, "Камера и кружочки"));
+        items.add(UItem.asButton(ID_EXPERIMENTAL, "Экспериментальные функции"));
         items.add(UItem.asShadow(null));
     }
 
@@ -108,8 +118,20 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
                 appCfg.setShowIDDC(!appCfg.getShowIDDC());
                 updateRows(true);
                 break;
+            case ID_GENERAL:
+                CherrygramPreferencesNavigator.INSTANCE.createGeneral(this);
+                break;
             case ID_FULL_APPEARANCE:
                 CherrygramPreferencesNavigator.INSTANCE.createAppearance(this);
+                break;
+            case ID_CHATS:
+                CherrygramPreferencesNavigator.INSTANCE.createChats(this);
+                break;
+            case ID_CAMERA:
+                CherrygramPreferencesNavigator.INSTANCE.createCamera(this);
+                break;
+            case ID_EXPERIMENTAL:
+                CherrygramPreferencesNavigator.INSTANCE.createExperimental(this);
                 break;
         }
     }

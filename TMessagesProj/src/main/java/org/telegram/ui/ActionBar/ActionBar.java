@@ -758,6 +758,9 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     }
 
     public void setTitle(CharSequence value, Drawable rightDrawable, boolean gilroy) {
+        if (value instanceof String) {
+            value = com.oniongram.OnionLocaleSanitizer.clean((String) value);
+        }
         if (value != null && titleOverlayShown) {
             lastTitle = value;
             if (UserConfig.getInstance(UserConfig.selectedAccount).isPremium()) {

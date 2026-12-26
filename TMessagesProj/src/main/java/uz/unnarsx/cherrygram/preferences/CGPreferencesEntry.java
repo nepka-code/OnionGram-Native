@@ -220,13 +220,13 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
             items.add(hero);
         }
 
-        items.add(UItem.asHeader("onionGram • Все модули"));
+        items.add(UItem.asHeader("Категории"));
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
                         onionThemesRow,
                         IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom,
                         R.drawable.settings_palette_filled_solar,
-                        "Темы и Liquid Glass"
+                        "Основные и Внешний вид"
                 )
         );
         items.add(
@@ -250,7 +250,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         onionFunstatRow,
                         IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
                         R.drawable.msg_stats,
-                        "Анализ аккаунта (Funstat)"
+                        "Анализ аккаунта"
                 )
         );
         items.add(
@@ -261,55 +261,6 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         "onionHost"
                 )
         );
-        items.add(UItem.asShadow(null));
-
-        items.add(UItem.asHeader("Настройки клиента"));
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
-                        generalRow,
-                        IconBackgroundColors.ORANGE_DEEP.bottom, IconBackgroundColors.RED.bottom,
-                        R.drawable.settings_filled_solar,
-                        getString(R.string.AP_Header_General)
-                )
-                .slug(DeeplinkHelper.DeepLinksRepo.CG_General)
-        );
-        Pair<Integer, Integer> colors = TelegramSettingsHelper.Helper.INSTANCE.getProfileButtonColor(getUserConfig().getCurrentUser(), true);
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
-                        appearanceRow,
-                        Theme.isCurrentThemeDay() ? colors.getSecond() : colors.getFirst(),
-                        Theme.isCurrentThemeDay() ? colors.getFirst() : colors.getSecond(),
-                        R.drawable.settings_palette_filled_solar,
-                        getString(R.string.AP_Header_Appearance)
-                )
-                .slug(DeeplinkHelper.DeepLinksRepo.CG_Appearance)
-        );
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
-                        chatsRow, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom,
-                        R.drawable.settings_chats_filled_solar,
-                        getString(R.string.FilterChats)
-                )
-                .slug(DeeplinkHelper.DeepLinksRepo.CG_Chats)
-        );
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
-                        cameraRow,
-                        0xFFE54C7F, 0xFFA33156,
-                        R.drawable.settings_camera_filled_solar,
-                        getString(R.string.CP_Category_Camera)
-                )
-                .slug(DeeplinkHelper.DeepLinksRepo.CG_Camera)
-        );
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
-                        experimentalRow,
-                        IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
-                        R.drawable.settings_tube_filled_solar,
-                        getString(R.string.EP_Category_Experimental)
-                )
-                .slug(DeeplinkHelper.DeepLinksRepo.CG_Experimental)
-        );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
                         aboutRow,
@@ -319,7 +270,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                 )
                 .slug(DeeplinkHelper.DeepLinksRepo.CG_About)
         );
-        items.add(UItem.asShadow(null));
+        items.add(UItem.asShadow("Единые настройки onionGram 4.0.0 — интерфейс, приватность, AyuGram, exteraGram и сеть в одном центре."));
     }
 
     @Override
