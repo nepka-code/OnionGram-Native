@@ -36,7 +36,9 @@ public class DownscaleScrollableNoiseSuppressor {
     }
 
     public DownscaleScrollableNoiseSuppressor(boolean simple, boolean allowNoiseSuppress) {
-        isLiquidGlassEnabled = LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS);
+        isLiquidGlassEnabled = LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS)
+                || (org.telegram.messenger.ApplicationLoader.applicationContext != null
+                && com.oniongram.OnionConfig.getInstance(org.telegram.messenger.ApplicationLoader.applicationContext).isLiquidGlass());
         simpleMode = simple;
         k = isLiquidGlassEnabled || allowNoiseSuppress ? 1 : 8; // 1
 

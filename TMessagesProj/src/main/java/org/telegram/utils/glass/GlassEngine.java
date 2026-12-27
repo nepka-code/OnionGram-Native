@@ -661,8 +661,10 @@ public class GlassEngine {
     private static int glassSettingsGenerationId;
 
     private static void checkGlassSettings() {
-        final boolean isBlurEnabled = LiteMode.isEnabled(LiteMode.FLAG_CHAT_BLUR);
-        final boolean isLiquidGlassEnabled = LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS);
+        final boolean onionGlass = org.telegram.messenger.ApplicationLoader.applicationContext != null
+                && com.oniongram.OnionConfig.getInstance(org.telegram.messenger.ApplicationLoader.applicationContext).isLiquidGlass();
+        final boolean isBlurEnabled = onionGlass || LiteMode.isEnabled(LiteMode.FLAG_CHAT_BLUR);
+        final boolean isLiquidGlassEnabled = onionGlass || LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS);
 
         final boolean glassSettingsInvalidated = glassSettings == null
             || glassSettings.isBlurEnabled != isBlurEnabled
