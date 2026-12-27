@@ -110,12 +110,8 @@ public final class SparkStarfieldView extends View implements OnionLiquidGlass.B
         final boolean enabled = spark || winter;
         new Handler(Looper.getMainLooper()).post(() -> {
             try {
-                Class<?> laCls = Class.forName("org.telegram.ui.LaunchActivity");
-                Field instField = laCls.getField("instance");
-                Object inst = instField.get(null);
-                if (!(inst instanceof Activity)) return;
-                Activity act = (Activity) inst;
-                if (act.isFinishing()) return;
+                Activity act = org.telegram.ui.LaunchActivity.instance;
+                if (act == null || act.isFinishing()) return;
                 ViewGroup content = act.findViewById(android.R.id.content);
                 if (content == null) return;
 

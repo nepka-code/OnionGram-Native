@@ -148,6 +148,7 @@ public class AboutHeaderView extends LinearLayout {
             return true;
         });
         ScaleStateListAnimator.apply(updateView, .02f, 1.2f);
+        updateView.setVisibility(GONE);
         addView(updateView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 36, 16, 10, 16, 0));
 
         update();
