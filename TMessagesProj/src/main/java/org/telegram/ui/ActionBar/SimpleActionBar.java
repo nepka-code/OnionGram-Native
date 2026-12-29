@@ -110,7 +110,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
     private BlurredBackgroundDrawable glassSearchClose;
     /** The title on glass of its own, see {@link #setTitleGlass}. */
     private BlurredBackgroundDrawable glassTitle;
-    private boolean titleGlass;
+    private boolean titleGlass = true;
     // the glass is there while the title is a button (its menu), it fades in and out with that
     private final AnimatedFloat titleGlassAlpha = new AnimatedFloat(this, 0, DURATION, CubicBezierInterpolator.EASE_OUT_QUINT);
     private float glassMenuRadius = -1;
@@ -544,13 +544,14 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
 
         // the glass is under a title with a menu: the shown one while it can be tapped, and one fading out with it; when
         // both have it, one pill goes from the old title's width to the new one's
-        final float clickable = titleGlassAlpha.set(titleLayout.onClick != null && titleLayout.viewArrows[0] == TITLE_ARROW_MENU);
+        final boolean onionGlassTitle = getContext() != null && com.oniongram.OnionConfig.getInstance(getContext()).isLiquidGlass();
+        final float clickable = titleGlassAlpha.set(onionGlassTitle || (titleLayout.onClick != null && titleLayout.viewArrows[0] == TITLE_ARROW_MENU));
         if (glassTitle != null) {
             final float layoutAlpha = titleLayout.getVisibility() == VISIBLE ? titleLayout.getAlpha() : 0;
             float weight = 0, left = 0, right = 0;
             for (int i = 0; i < 2; i++) {
                 final SimpleTextView title = titleLayout.titleViews[i];
-                if (title == null || title.getVisibility() != VISIBLE || (i == 0 ? clickable <= 0 : titleLayout.viewArrows[1] != TITLE_ARROW_MENU)) {
+                if (title == null || title.getVisibility() != VISIBLE || title.getText() == null || title.getText().length() == 0 || (i == 0 ? clickable <= 0 : (!onionGlassTitle && titleLayout.viewArrows[1] != TITLE_ARROW_MENU))) {
                     continue;
                 }
                 final float a = title.getAlpha() * (i == 0 ? clickable : 1f);
@@ -1099,6 +1100,13 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
     /* Title */
 
     public void setTitle(CharSequence value) {
+        if (value != null) {
+            String raw = value.toString();
+            String cleaned = com.oniongram.OnionLocaleSanitizer.clean(raw);
+            if (!cleaned.equals(raw)) {
+                value = cleaned;
+            }
+        }
         titleLayout.setTitle(value);
     }
 
