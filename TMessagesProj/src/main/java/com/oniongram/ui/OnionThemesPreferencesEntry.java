@@ -14,11 +14,12 @@ import org.telegram.ui.Components.UniversalAdapter;
 import java.util.ArrayList;
 
 import uz.unnarsx.cherrygram.core.configs.CherrygramAppearanceConfig;
+import uz.unnarsx.cherrygram.core.configs.CherrygramChatsConfig;
 import uz.unnarsx.cherrygram.preferences.BaseCGPreferencesEntry;
 import uz.unnarsx.cherrygram.preferences.CherrygramPreferencesNavigator;
 
 /**
- * Unified General, Themes (Spark / Winter), Liquid Glass & Client Appearance hub for onionGram 4.0.0.
+ * Apple HIG "Внешний вид" — Spark / Winter themes, iOS 26 Liquid Glass, cards, snow, and details in one clean screen.
  */
 public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
 
@@ -26,9 +27,12 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
     private static final int ID_THEME_WINTER = 2;
     private static final int ID_LIQUID_GLASS = 3;
     private static final int ID_IOS_SECTIONS = 4;
-    private static final int ID_SNOW_HEADER = 5;
-    private static final int ID_SHOW_ID_DC = 6;
-    private static final int ID_FULL_APPEARANCE = 8;
+    private static final int ID_DISABLE_DIVIDERS = 5;
+    private static final int ID_SNOW_HEADER = 6;
+    private static final int ID_SNOW_CHAT = 7;
+    private static final int ID_SHOW_ID_DC = 8;
+    private static final int ID_SHOW_SECONDS = 9;
+    private static final int ID_FULL_APPEARANCE = 10;
 
     @Override
     protected CharSequence getTitle() {
@@ -42,17 +46,21 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
         if (ctx == null) return;
         OnionConfig cfg = OnionConfig.getInstance(ctx);
         CherrygramAppearanceConfig appCfg = CherrygramAppearanceConfig.INSTANCE;
+        CherrygramChatsConfig chatsCfg = CherrygramChatsConfig.INSTANCE;
 
         items.add(UItem.asHeader("Фирменные темы onionGram"));
-        items.add(UItem.asCheck(ID_THEME_SPARK, "Тема Spark (AMOLED + звёзды)").setChecked(cfg.isSparkTheme()));
-        items.add(UItem.asCheck(ID_THEME_WINTER, "Тема Winter (AMOLED + снегопад)").setChecked(cfg.isWinterTheme()));
-        items.add(UItem.asShadow("Переключайте между тёмной темой Spark и зимней темой Winter с Liquid Glass."));
+        items.add(UItem.asCheck(ID_THEME_SPARK, "Тема Spark (AMOLED + звёзды везде)").setChecked(cfg.isSparkTheme()));
+        items.add(UItem.asCheck(ID_THEME_WINTER, "Тема Winter (AMOLED + снегопад везде)").setChecked(cfg.isWinterTheme()));
+        items.add(UItem.asShadow("Живые эффекты Spark и Winter работают поверх всего приложения вместе с Liquid Glass."));
 
-        items.add(UItem.asHeader("Liquid Glass и интерфейс"));
-        items.add(UItem.asCheck(ID_LIQUID_GLASS, "Liquid Glass (стекло, блики, прозрачные меню)").setChecked(cfg.isLiquidGlass()));
-        items.add(UItem.asCheck(ID_IOS_SECTIONS, "Скруглённые карточки в стиле iOS").setChecked(appCfg.getIosSections()));
-        items.add(UItem.asCheck(ID_SNOW_HEADER, "Снегопад в шапке приложения").setChecked(appCfg.getDrawSnowInActionBar()));
+        items.add(UItem.asHeader("Liquid Glass (iOS 26)"));
+        items.add(UItem.asCheck(ID_LIQUID_GLASS, "Liquid Glass (стекло, блики, меню)").setChecked(cfg.isLiquidGlass()));
+        items.add(UItem.asCheck(ID_IOS_SECTIONS, "Скруглённые карточки iOS").setChecked(appCfg.getIosSections()));
+        items.add(UItem.asCheck(ID_DISABLE_DIVIDERS, "Убрать лишние разделители").setChecked(appCfg.getDisableDividers()));
+        items.add(UItem.asCheck(ID_SNOW_HEADER, "Снегопад в шапке").setChecked(appCfg.getDrawSnowInActionBar()));
+        items.add(UItem.asCheck(ID_SNOW_CHAT, "Снегопад в чатах").setChecked(chatsCfg.getDrawSnowInChat()));
         items.add(UItem.asCheck(ID_SHOW_ID_DC, "Показывать ID и DC в профилях").setChecked(appCfg.getShowIDDC()));
+        items.add(UItem.asCheck(ID_SHOW_SECONDS, "Показывать секунды в чатах").setChecked(appCfg.getShowSeconds()));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("Дополнительно"));
@@ -67,6 +75,7 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
         if (ctx == null) return;
         OnionConfig cfg = OnionConfig.getInstance(ctx);
         CherrygramAppearanceConfig appCfg = CherrygramAppearanceConfig.INSTANCE;
+        CherrygramChatsConfig chatsCfg = CherrygramChatsConfig.INSTANCE;
 
         switch (item.id) {
             case ID_THEME_SPARK:
@@ -76,7 +85,7 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
                 appCfg.setGlareEffectsType(CherrygramAppearanceConfig.GLARE_EFFECTS_STROKE);
                 applyNightThemeIfNeeded();
                 SparkStarfieldView.syncWithTelegram(ctx);
-                Toast.makeText(ctx, "Применена тема Spark (звёзды везде) + Liquid Glass", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ctx, "Тема Spark + Liquid Glass", Toast.LENGTH_SHORT).show();
                 updateRows(true);
                 break;
             case ID_THEME_WINTER:
@@ -86,7 +95,7 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
                 appCfg.setGlareEffectsType(CherrygramAppearanceConfig.GLARE_EFFECTS_STROKE);
                 applyNightThemeIfNeeded();
                 SparkStarfieldView.syncWithTelegram(ctx);
-                Toast.makeText(ctx, "Применена тема Winter (снегопад везде) + Liquid Glass", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ctx, "Тема Winter + Liquid Glass", Toast.LENGTH_SHORT).show();
                 updateRows(true);
                 break;
             case ID_LIQUID_GLASS: {
@@ -104,12 +113,24 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
                 appCfg.setIosSections(!appCfg.getIosSections());
                 updateRows(true);
                 break;
+            case ID_DISABLE_DIVIDERS:
+                appCfg.setDisableDividers(!appCfg.getDisableDividers());
+                updateRows(true);
+                break;
             case ID_SNOW_HEADER:
                 appCfg.setDrawSnowInActionBar(!appCfg.getDrawSnowInActionBar());
                 updateRows(true);
                 break;
+            case ID_SNOW_CHAT:
+                chatsCfg.setDrawSnowInChat(!chatsCfg.getDrawSnowInChat());
+                updateRows(true);
+                break;
             case ID_SHOW_ID_DC:
                 appCfg.setShowIDDC(!appCfg.getShowIDDC());
+                updateRows(true);
+                break;
+            case ID_SHOW_SECONDS:
+                appCfg.setShowSeconds(!appCfg.getShowSeconds());
                 updateRows(true);
                 break;
             case ID_FULL_APPEARANCE:

@@ -176,11 +176,11 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         android.widget.LinearLayout root = new android.widget.LinearLayout(context);
         root.setOrientation(android.widget.LinearLayout.VERTICAL);
         root.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-        root.setPadding(0, AndroidUtilities.dp(8), 0, AndroidUtilities.dp(12));
+        root.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(4), AndroidUtilities.dp(16), AndroidUtilities.dp(12));
 
         android.widget.FrameLayout animHolder = new android.widget.FrameLayout(context);
         com.oniongram.ui.OnionIntroView.attach(animHolder);
-        root.addView(animHolder, org.telegram.ui.Components.LayoutHelper.createLinear(240, 175, android.view.Gravity.CENTER_HORIZONTAL));
+        root.addView(animHolder, org.telegram.ui.Components.LayoutHelper.createLinear(200, 136, android.view.Gravity.CENTER_HORIZONTAL));
 
         android.widget.TextView title = new android.widget.TextView(context);
         title.setText("onionGram");
@@ -190,21 +190,108 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         root.addView(title, org.telegram.ui.Components.LayoutHelper.createLinear(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-                android.view.Gravity.CENTER_HORIZONTAL, 0, 2, 0, 4));
+                android.view.Gravity.CENTER_HORIZONTAL, 0, 0, 0, 2));
 
-        android.widget.TextView badge = new android.widget.TextView(context);
-        badge.setText("4.0.0 • Liquid Glass");
-        badge.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 12.5f);
-        badge.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
-        badge.setPadding(AndroidUtilities.dp(12), AndroidUtilities.dp(4), AndroidUtilities.dp(12), AndroidUtilities.dp(4));
-        badge.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(12),
-                androidx.core.graphics.ColorUtils.setAlphaComponent(getThemedColor(Theme.key_windowBackgroundWhiteBlackText), 0x16)));
-        root.addView(badge, org.telegram.ui.Components.LayoutHelper.createLinear(
+        android.widget.TextView subtitle = new android.widget.TextView(context);
+        subtitle.setText("v4.0.0 • Liquid Glass");
+        subtitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 13);
+        subtitle.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
+        root.addView(subtitle, org.telegram.ui.Components.LayoutHelper.createLinear(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-                android.view.Gravity.CENTER_HORIZONTAL, 0, 2, 0, 4));
+                android.view.Gravity.CENTER_HORIZONTAL, 0, 0, 0, 12));
+
+        // Apple iOS 26 Liquid Glass Quick-Action Pill Bar (3 compact tactile pills)
+        android.widget.LinearLayout pills = new android.widget.LinearLayout(context);
+        pills.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        pills.setGravity(android.view.Gravity.CENTER);
+
+        final com.oniongram.OnionConfig cfg = com.oniongram.OnionConfig.getInstance(context);
+        final com.oniongram.net.OnionMtpEngine mtp = com.oniongram.net.OnionMtpEngine.getInstance();
+
+        final android.widget.TextView pillTheme = createGlassPill(context,
+                cfg.isWinterTheme() ? "Winter" : "Spark",
+                cfg.isSparkTheme() || cfg.isWinterTheme());
+        pillTheme.setOnClickListener(v -> {
+            boolean nextWinter = !cfg.isWinterTheme();
+            if (nextWinter) {
+                cfg.setWinterTheme(true);
+                uz.unnarsx.cherrygram.core.configs.CherrygramAppearanceConfig.INSTANCE.setDrawSnowInActionBar(true);
+            } else {
+                cfg.setSparkTheme(true);
+                uz.unnarsx.cherrygram.core.configs.CherrygramAppearanceConfig.INSTANCE.setDrawSnowInActionBar(false);
+            }
+            com.oniongram.ui.SparkStarfieldView.syncWithTelegram(context);
+            pillTheme.setText(nextWinter ? "Winter" : "Spark");
+            styleGlassPill(pillTheme, true);
+            android.widget.Toast.makeText(context, nextWinter ? "Тема Winter" : "Тема Spark", android.widget.Toast.LENGTH_SHORT).show();
+        });
+
+        final android.widget.TextView pillGhost = createGlassPill(context, "Призрак", cfg.isGhostModeEnabled());
+        pillGhost.setOnClickListener(v -> {
+            boolean next = !cfg.isGhostModeEnabled();
+            cfg.setGhostModeEnabled(next);
+            styleGlassPill(pillGhost, next);
+            android.widget.Toast.makeText(context, next ? "Призрак включён" : "Призрак выключен", android.widget.Toast.LENGTH_SHORT).show();
+        });
+
+        final android.widget.TextView pillRouter = createGlassPill(context, "onionRouter", mtp.isRunning());
+        pillRouter.setOnClickListener(v -> {
+            if (mtp.isRunning()) {
+                mtp.stop(context.getApplicationContext());
+                styleGlassPill(pillRouter, false);
+                android.widget.Toast.makeText(context, "onionRouter остановлен", android.widget.Toast.LENGTH_SHORT).show();
+            } else {
+                android.widget.Toast.makeText(context, "Запуск onionRouter...", android.widget.Toast.LENGTH_SHORT).show();
+                mtp.startAsync(context.getApplicationContext(), (ok, msg) -> AndroidUtilities.runOnUIThread(() -> {
+                    styleGlassPill(pillRouter, mtp.isRunning());
+                    if (msg != null) {
+                        android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                }));
+            }
+        });
+
+        pills.addView(pillTheme, org.telegram.ui.Components.LayoutHelper.createLinear(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 36, 0, 0, 8, 0));
+        pills.addView(pillGhost, org.telegram.ui.Components.LayoutHelper.createLinear(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 36, 0, 0, 8, 0));
+        pills.addView(pillRouter, org.telegram.ui.Components.LayoutHelper.createLinear(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 36, 0, 0, 0, 0));
+
+        root.addView(pills, org.telegram.ui.Components.LayoutHelper.createLinear(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
 
         return root;
+    }
+
+    private android.widget.TextView createGlassPill(Context context, String label, boolean active) {
+        android.widget.TextView tv = new android.widget.TextView(context);
+        tv.setText(label);
+        tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 13);
+        tv.setTypeface(AndroidUtilities.bold());
+        tv.setGravity(android.view.Gravity.CENTER);
+        tv.setSingleLine(true);
+        tv.setPadding(AndroidUtilities.dp(15), 0, AndroidUtilities.dp(15), 0);
+        styleGlassPill(tv, active);
+        return tv;
+    }
+
+    private void styleGlassPill(android.widget.TextView tv, boolean active) {
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        bg.setCornerRadius(AndroidUtilities.dp(18));
+        if (active) {
+            bg.setColor(0x443B82F6);
+            bg.setStroke(AndroidUtilities.dp(1), 0x6660A5FA);
+            tv.setTextColor(0xFF93C5FD);
+        } else {
+            bg.setColor(0x28FFFFFF);
+            bg.setStroke(AndroidUtilities.dp(1), 0x33FFFFFF);
+            tv.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
+        }
+        tv.setBackground(bg);
     }
 
     @Override
