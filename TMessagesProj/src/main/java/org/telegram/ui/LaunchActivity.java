@@ -9761,12 +9761,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public void showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
-        if (SharedConfig.isWaitingForPasscodeEnter) {
-            pendingPasscodeAppUpdate = update;
-            pendingPasscodeAppUpdateAvailable = available;
-            return;
-        }
-        ApplicationLoader.applicationLoaderInstance.showUpdaterBottomSheet(fragment, available, update);
+        // Disabled Cherrygram update popup in onionGram
     }
 
     private void processFeats() {

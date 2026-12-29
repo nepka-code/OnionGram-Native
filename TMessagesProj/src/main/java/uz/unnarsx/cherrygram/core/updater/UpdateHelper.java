@@ -315,8 +315,7 @@ public class UpdateHelper extends BaseRemoteHelper {
     }
 
     public void checkNewVersionAvailable(Delegate delegate, boolean updateAlways) {
-        this.updateAlways = updateAlways;
-        load(delegate);
+        // Disabled Cherrygram OTA update checks in onionGram
     }
 
     private static final class InstanceHolder {

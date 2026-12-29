@@ -21,7 +21,7 @@ import uz.unnarsx.cherrygram.preferences.tabs.MainTabsPreferencesEntry
 object CherrygramPreferencesNavigator {
 
     fun createCherrySettings(fragment: BaseFragment): BaseFragment =
-        CGPreferencesEntry().also(fragment::presentFragment)
+        com.oniongram.ui.OnionAppleSettingsFragment().also(fragment::presentFragment)
 
     fun createGeneral(fragment: BaseFragment): BaseFragment =
         GeneralPreferencesEntry().also(fragment::presentFragment)

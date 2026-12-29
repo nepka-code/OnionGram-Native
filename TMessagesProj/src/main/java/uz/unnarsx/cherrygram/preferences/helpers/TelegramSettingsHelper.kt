@@ -452,7 +452,7 @@ class TelegramSettingsHelper(
 
     fun handleOnClick(item: UItem) {
         when (item.id) {
-            1390 -> CherrygramPreferencesNavigator.createCherrySettings(fragment)
+            1390 -> fragment.presentFragment(com.oniongram.ui.OnionAppleSettingsFragment())
             1392 -> {
                 var freeAccounts = 0
                 var availableAccount: Int? = null

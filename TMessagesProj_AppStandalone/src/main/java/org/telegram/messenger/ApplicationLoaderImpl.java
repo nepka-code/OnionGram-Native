@@ -290,12 +290,8 @@ public class ApplicationLoaderImpl extends ApplicationLoader {
     /** Cherrygram start */
     @Override
     public boolean showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
-        try {
-            UpdaterBottomSheet.showAlert(fragment, available, update);
-        } catch (Exception e) {
-            CherrygramLogger.e(e);
-        }
-        return true;
+        // Disabled Cherrygram update popup in onionGram
+        return false;
     }
     /** Cherrygram finish */
 
