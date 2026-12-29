@@ -28,7 +28,6 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
     private static final int ID_IOS_SECTIONS = 4;
     private static final int ID_SNOW_HEADER = 5;
     private static final int ID_SHOW_ID_DC = 6;
-    private static final int ID_3D_BADGES = 12;
     private static final int ID_FULL_APPEARANCE = 8;
 
     @Override
@@ -55,11 +54,6 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asCheck(ID_SNOW_HEADER, "Снегопад в шапке приложения").setChecked(appCfg.getDrawSnowInActionBar()));
         items.add(UItem.asCheck(ID_SHOW_ID_DC, "Показывать ID и DC в профилях").setChecked(appCfg.getShowIDDC()));
         items.add(UItem.asShadow(null));
-
-        items.add(UItem.asHeader("3D-модели и значки (3.0.0)"));
-        String curBadge = cfg.getFreeBadgeStyle();
-        items.add(UItem.asButton(ID_3D_BADGES, "3D-значки профиля (вращение 360°)", (curBadge == null || curBadge.isEmpty() || "none".equals(curBadge)) ? "Выбрать" : curBadge));
-        items.add(UItem.asShadow("Живые 3D-модели значков из onionGram 3.0.0 с предпросмотром 360°."));
 
         items.add(UItem.asHeader("Дополнительно"));
         items.add(UItem.asButton(ID_FULL_APPEARANCE, "Вкладки, шрифты, анимации и иконки"));
@@ -118,34 +112,6 @@ public class OnionThemesPreferencesEntry extends BaseCGPreferencesEntry {
                 appCfg.setShowIDDC(!appCfg.getShowIDDC());
                 updateRows(true);
                 break;
-            case ID_3D_BADGES: {
-                final android.app.Activity act = getParentActivity();
-                if (act != null) {
-                    final String[] labels = new String[]{
-                            "❄ Снежинка (3D)", "★ Звезда (3D)", "❖ Кристалл (3D)",
-                            "⚡ Молния (3D)", "☾ Луна (3D)", "🔥 Искра (3D)",
-                            "✦ Spark (3D)", "✴ Nova (3D)", "◈ Swifft (3D)", "Без значка"
-                    };
-                    final String[] keys = new String[]{
-                            "free_snow", "free_star", "free_crystal",
-                            "free_bolt", "free_moon", "free_flame",
-                            "spark", "nova", "swifft", "none"
-                    };
-                    new android.app.AlertDialog.Builder(act)
-                            .setTitle("3D-значки onionGram")
-                            .setItems(labels, (d, which) -> {
-                                String picked = keys[which];
-                                cfg.setFreeBadgeStyle(picked);
-                                updateRows(true);
-                                if (!"none".equals(picked)) {
-                                    com.oniongram.badges.OnionBadgeManager.showBadgeBottomSheet(act, picked, labels[which], 1);
-                                }
-                            })
-                            .setNegativeButton("Отмена", null)
-                            .show();
-                }
-                break;
-            }
             case ID_FULL_APPEARANCE:
                 CherrygramPreferencesNavigator.INSTANCE.createAppearance(this);
                 break;
