@@ -210,6 +210,11 @@ public class LiteMode {
     }
 
     public static boolean isEnabled(int flag) {
+        if ((flag == FLAG_LIQUID_GLASS || flag == FLAG_CHAT_BLUR)
+                && ApplicationLoader.applicationContext != null
+                && com.oniongram.OnionConfig.getInstance(ApplicationLoader.applicationContext).isLiquidGlass()) {
+            return true;
+        }
         if (flag == FLAG_CHAT_FORUM_TWOCOLUMN && AndroidUtilities.isTablet()) {
             // always enabled for tablets
             return true;

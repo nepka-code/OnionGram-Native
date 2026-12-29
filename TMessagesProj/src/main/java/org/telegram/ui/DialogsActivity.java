@@ -3528,6 +3528,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);*/
 
                 actionBar.setTitle(actionBarDefaultTitle = getString(R.string.CG_AppName), statusDrawable, true);
+                try {
+                    if (com.oniongram.OnionConfig.getInstance(context).isLiquidGlass() && actionBar.getTitleTextView() != null) {
+                        android.graphics.drawable.GradientDrawable titlePill = new android.graphics.drawable.GradientDrawable();
+                        titlePill.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+                        titlePill.setCornerRadius(dp(18));
+                        titlePill.setColor(0x55182230);
+                        titlePill.setStroke(dp(1), 0x38FFFFFF);
+                        actionBar.getTitleTextView().setPadding(dp(14), dp(4), dp(14), dp(4));
+                        actionBar.getTitleTextView().setBackground(titlePill);
+                    }
+                } catch (Throwable ignored) {}
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {

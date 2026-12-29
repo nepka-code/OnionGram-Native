@@ -303,14 +303,29 @@ public class ActionBarPopupWindow extends PopupWindow {
 
         public void setBackgroundColor(int color) {
             int effectiveColor = color;
+            boolean onionGlass = false;
             try {
                 if (getContext() != null && com.oniongram.OnionConfig.getInstance(getContext()).isLiquidGlass()) {
-                    effectiveColor = androidx.core.graphics.ColorUtils.setAlphaComponent(color, 0xCC);
+                    onionGlass = true;
+                    effectiveColor = androidx.core.graphics.ColorUtils.setAlphaComponent(color, 0xB8);
                 }
             } catch (Throwable ignored) {}
+            if (onionGlass) {
+                backgroundColor = effectiveColor;
+                android.graphics.drawable.GradientDrawable glassBg = new android.graphics.drawable.GradientDrawable();
+                glassBg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+                glassBg.setCornerRadius(dp(18));
+                glassBg.setColor(effectiveColor);
+                glassBg.setStroke(dp(1), 0x38FFFFFF);
+                backgroundDrawable = glassBg;
+                if (rounded_corners) {
+                    roundedBackgroundPaint.setColor(effectiveColor);
+                }
+                invalidate();
+                return;
+            }
             if (backgroundColor != effectiveColor && backgroundDrawable != null) {
                 backgroundDrawable.setColorFilter(new PorterDuffColorFilter(backgroundColor = effectiveColor, PorterDuff.Mode.MULTIPLY));
-                backgroundDrawable.setAlpha(androidx.core.graphics.ColorUtils.setAlphaComponent(effectiveColor, 0xFF) == color ? 255 : 215);
             }
             if (rounded_corners) {
                 roundedBackgroundPaint.setColor(effectiveColor);
